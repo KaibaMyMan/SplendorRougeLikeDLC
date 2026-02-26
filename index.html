@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Splendor Rogue Like Ver.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="313f51a1-7628-80e2-9416-d25635ff0d06" class="page sans"><header><h1 class="page-title" dir="auto">Splendor Rogue Like Ver.</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="0b43655e-5f03-4516-8771-1d8ff0374c3a"><div style="font-size:1.5em"><span class="icon">🧪</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="0d914342-d409-40f0-ab11-3aa8a2f0c7ad" class=""><strong>目的</strong>：用 Splendor 的「買牌 → 永久折扣」核心，做成多人對戰、每局重開（roguelike）、中互動、約 20–30 分鐘的變體。</p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="4365d283-93fa-463d-ae66-c8e8b0bcc920" class="">快速資訊</h3></div><div style="display:contents" dir="auto"><ul id="4b2af453-02fe-4515-86d5-83f028763f28" class="bulleted-list"><li style="list-style-type:disc">人數：3–4（2 人可玩但互動較少）</li></ul></div><div style="display:contents" dir="auto"><ul id="fa41735a-b9af-4329-a11c-9e6b7da5a8d7" class="bulleted-list"><li style="list-style-type:disc">時長：20–30 分鐘</li></ul></div><div style="display:contents" dir="auto"><ul id="a3b8f454-9185-48f8-a04e-e4faeccfa782" class="bulleted-list"><li style="list-style-type:disc">局數結構：3 幕（Act 1/2/3）× 每幕 4 回合，共 12 回合</li></ul></div><div style="display:contents" dir="auto"><ul id="88a4e422-b07b-4fee-8695-9be20c5704a2" class="bulleted-list"><li style="list-style-type:disc">勝利：先拿到 <strong>2 顆勝利星（Stars）</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="35b8d4b7-00ec-4bc6-b674-496304a83339"/></div><div style="display:contents" dir="auto"><h2 id="1eff3356-0baf-4acb-bffc-9fc6b058d9a2" class="">1) 使用哪些 Splendor 原規則？</h2></div><div style="display:contents" dir="auto"><ul id="31d051c5-04b0-4034-bc40-a1c35fb9f822" class="bulleted-list"><li style="list-style-type:disc">沿用 Splendor 的基本行動（拿寶石、保留、購買）與「買牌帶來永久折扣」。</li></ul></div><div style="display:contents" dir="auto"><ul id="cdbd02d9-ac6a-4db4-bfc8-3e9bb4d03870" class="bulleted-list"><li style="list-style-type:disc"><strong>貴族規則本變體可被幕規則替換</strong>（見 Act 3 的幕規則）。</li></ul></div><div style="display:contents" dir="auto"><blockquote id="015d0914-5947-4a57-b050-5b2f8dfc6e5f" class="">若你想降低變因，第一輪測試可以：保留 Splendor 的牌列、補牌方式與寶石供給規則不變。</blockquote></div><div style="display:contents" dir="auto"><hr id="9ef01259-3599-4f02-ab6c-ff8ee37671f8"/></div><div style="display:contents" dir="auto"><h2 id="ded21f4d-9a58-41b4-8439-2b7828704226" class="">2) 勝利條件：目標與勝利星（Objectives &amp; Stars）</h2></div><div style="display:contents" dir="auto"><h3 id="9cb4e150-01d7-4c59-bc17-b1fdb7acf197" class="">開局</h3></div><div style="display:contents" dir="auto"><ul id="5674869d-3a12-4261-baf8-62d635b10d26" class="bulleted-list"><li style="list-style-type:disc">從「目標牌堆」翻出 <strong>3 張目標</strong>（公開）。</li></ul></div><div style="display:contents" dir="auto"><h3 id="e50bdc89-5481-46e3-b2a9-cd1df7a2c783" class="">拿星</h3></div><div style="display:contents" dir="auto"><ul id="089629b8-0af8-4eb4-a347-5e807ec8ec20" class="bulleted-list"><li style="list-style-type:disc">玩家在<strong>自己回合結束時</strong>，若達成任一張目標條件：<div style="display:contents" dir="auto"><ul id="4a42023f-e242-4e7b-9382-1f571d93b63a" class="bulleted-list"><li style="list-style-type:circle">立刻獲得 <strong>1 顆勝利星</strong>。</li></ul></div><div style="display:contents" dir="auto"><ul id="3ecbe3f4-d0ed-4815-9411-a10baf6c287c" class="bulleted-list"><li style="list-style-type:circle">該目標翻面（本局其他玩家不能再拿）。</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="eb23defa-5ead-4879-a78d-0dbd2258dea1" class="">限制</h3></div><div style="display:contents" dir="auto"><ul id="947314bf-9571-4c96-9bf5-eaf73d8fa3e8" class="bulleted-list"><li style="list-style-type:disc"><strong>每位玩家每回合最多只能獲得 1 顆星</strong>（即使同時達成多個目標，也只能選 1 張拿星）。</li></ul></div><div style="display:contents" dir="auto"><h3 id="c8b79131-6b56-4129-b7eb-c8b830c2c399" class="">勝利</h3></div><div style="display:contents" dir="auto"><ul id="49524b78-827c-4235-b145-da72a6ea0497" class="bulleted-list"><li style="list-style-type:disc"><strong>先拿到 2 顆勝利星</strong>的玩家立刻獲勝。</li></ul></div><div style="display:contents" dir="auto"><ul id="dccd65be-01e1-477d-afdb-e7b17d242736" class="bulleted-list"><li style="list-style-type:disc">同一輪內多人同時達成：依照回合順序，輪到誰就先拿走目標。</li></ul></div><div style="display:contents" dir="auto"><hr id="438bf3dc-3ce9-4d0a-95c9-d4d83c747e55"/></div><div style="display:contents" dir="auto"><h2 id="8119fb2a-b430-4378-a4b2-5ffe9ad88e70" class="">3) 三幕流程（Acts）</h2></div><div style="display:contents" dir="auto"><h3 id="48b0bf0c-767b-493a-9614-96811aee4499" class="">全局</h3></div><div style="display:contents" dir="auto"><ul id="6a10b56b-0a60-4494-8945-9f2ccadc0e3a" class="bulleted-list"><li style="list-style-type:disc">一局固定 <strong>12 回合</strong>：<div style="display:contents" dir="auto"><ul id="0d3e4024-5f58-4345-9803-36ef3c919b2d" class="bulleted-list"><li style="list-style-type:circle">Act 1：第 1–4 回合</li></ul></div><div style="display:contents" dir="auto"><ul id="4b476797-b085-44a8-9dc9-44e4e12b257d" class="bulleted-list"><li style="list-style-type:circle">Act 2：第 5–8 回合</li></ul></div><div style="display:contents" dir="auto"><ul id="01545df8-f8fe-4de2-a068-3fd91dfa28ed" class="bulleted-list"><li style="list-style-type:circle">Act 3：第 9–12 回合</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="45f5d60b-6965-46db-9169-1ce63c48f41d" class="">每幕開始</h3></div><div style="display:contents" dir="auto"><ul id="a8a41a13-debf-49db-817f-225cda5caa3f" class="bulleted-list"><li style="list-style-type:disc">從該幕的「幕規則牌堆」抽 1 張，<strong>全體玩家</strong>套用到本幕結束。</li></ul></div><div style="display:contents" dir="auto"><h3 id="eb98ea03-8ad2-4ca2-8247-58d600c71281" class="">每幕結束（第 4/8/12 回合後）</h3></div><div style="display:contents" dir="auto"><ul id="3d1f7851-835e-4402-a2d8-d17649d1a64a" class="bulleted-list"><li style="list-style-type:disc">每位玩家獲得 1 張「天賦（Perk）」：<div style="display:contents" dir="auto"><ul id="e879831d-86f6-4056-b342-ed9bc3892ee6" class="bulleted-list"><li style="list-style-type:circle">各自抽 3 張天賦</li></ul></div><div style="display:contents" dir="auto"><ul id="12d9afef-7c29-4e13-bdff-3047d6b74bf0" class="bulleted-list"><li style="list-style-type:circle">選 1 張保留</li></ul></div><div style="display:contents" dir="auto"><ul id="761fb850-943a-4b23-9407-d06d80ed2440" class="bulleted-list"><li style="list-style-type:circle">其餘棄置</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><hr id="198481a4-ea28-4929-86b9-c4b0d8e7f26f"/></div><div style="display:contents" dir="auto"><h2 id="3885ccf1-60e1-4166-b4c6-06ecb71e43be" class="">4) 中互動保護欄：干擾上限（A）</h2></div><div style="display:contents" dir="auto"><ul id="a3a2ef77-b780-46cf-9b78-dc30a3739cd1" class="bulleted-list"><li style="list-style-type:disc"><strong>每幕每位玩家最多使用 1 次「干擾」效果</strong>。</li></ul></div><div style="display:contents" dir="auto"><ul id="8ddd651b-a838-42b5-b0b9-958ee0b33f7d" class="bulleted-list"><li style="list-style-type:disc">「干擾」指任何會影響其他玩家的能力，例如：<div style="display:contents" dir="auto"><ul id="41b72ada-4fa9-405c-8205-499d84f090e0" class="bulleted-list"><li style="list-style-type:circle">讓對手購買成本上升</li></ul></div><div style="display:contents" dir="auto"><ul id="7c510047-b407-4e03-b6c8-66a580dc11f8" class="bulleted-list"><li style="list-style-type:circle">限制對手行動</li></ul></div><div style="display:contents" dir="auto"><ul id="de049030-9f82-4736-a9dc-34a9927c891a" class="bulleted-list"><li style="list-style-type:circle">取消或反制對手效果</li></ul></div><div style="display:contents" dir="auto"><ul id="f4af3066-73f1-44d1-b1d1-fab82266c286" class="bulleted-list"><li style="list-style-type:circle">減少對手資源</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="6984f8b5-f6e0-4170-9988-cc8c1a0dadc6" class="bulleted-list"><li style="list-style-type:disc"><strong>只影響自己的增益</strong>不算干擾，不受上限限制。</li></ul></div><div style="display:contents" dir="auto"><hr id="c8e21f7b-0b25-4da7-abe0-d28da0db6b93"/></div><div style="display:contents" dir="auto"><h2 id="f34178e1-39ac-4f67-9e72-83d7ea2045f3" class="">5) 幕規則（World Rules）牌堆分配（每幕各自牌堆）</h2></div><div style="display:contents" dir="auto"><blockquote id="6e329b3c-ca63-47fd-bf70-59857f020118" class="">你可以先各準備 3 張，總共 9 張。每幕抽 1 張。</blockquote></div><div style="display:contents" dir="auto"><h3 id="d5c54fa4-fd90-486d-b1aa-06f8bb6b7423" class="">Act 1：經濟與鋪墊（3 選 1）</h3></div><div style="display:contents" dir="auto"><ul id="5e7c1c1b-49eb-4688-85a7-1f8e29e935b1" class="bulleted-list"><li style="list-style-type:disc"><strong>黑市金流</strong>：本幕「拿取寶石」行動可以改成：拿 1 金 + 拿 1 枚任意色寶石。</li></ul></div><div style="display:contents" dir="auto"><ul id="c4f74339-ea1b-4846-9665-2fec32b66eeb" class="bulleted-list"><li style="list-style-type:disc"><strong>快速補貨</strong>：本幕每當等級 1 牌被買走，立刻補 2 張；玩家從中選 1 張上架，另 1 張棄置。</li></ul></div><div style="display:contents" dir="auto"><ul id="9f62ec55-5936-4840-91a1-eaa5b3b04e53" class="bulleted-list"><li style="list-style-type:disc"><strong>保留審查</strong>：本幕保留上限為 2（原本 3），但保留時可額外拿 1 金。</li></ul></div><div style="display:contents" dir="auto"><h3 id="7667de1d-1c25-4bed-b886-399a5bafa75c" class="">Act 2：牌列互動與卡位（3 選 1）</h3></div><div style="display:contents" dir="auto"><ul id="818ab4a0-d4ec-4501-a56f-e1727aacc59d" class="bulleted-list"><li style="list-style-type:disc"><strong>關稅幕</strong>：本幕每次購買牌時，額外支付 1 枚任意色寶石（可用金代替）。</li></ul></div><div style="display:contents" dir="auto"><ul id="9b1db2d0-9290-414b-8c93-8c7fe9c01a9f" class="bulleted-list"><li style="list-style-type:disc"><strong>顏色限電</strong>：本幕開始時，隨機指定 1 個顏色為「限電色」。所有該色牌的購買成本 +1（可用金代替）。</li></ul></div><div style="display:contents" dir="auto"><ul id="0ad53413-62e3-4ca9-a930-bb3cb2b8c684" class="bulleted-list"><li style="list-style-type:disc"><strong>拍賣回合</strong>：本幕每位玩家第一次保留牌時，需額外支付 1 金；支付不了就不能保留。</li></ul></div><div style="display:contents" dir="auto"><h3 id="5a6dbad6-e675-4aa9-9c6d-d8c7bf6c5940" class="">Act 3：終局壓力與防雪球（3 選 1）</h3></div><div style="display:contents" dir="auto"><ul id="ac63aad7-5301-47bb-a20e-7f550f9c6133" class="bulleted-list"><li style="list-style-type:disc"><strong>奢侈品熱潮</strong>：本幕購買等級 3 牌時，立刻再拿 1 枚任意色寶石（非金）。</li></ul></div><div style="display:contents" dir="auto"><ul id="f20b966a-ef41-43ef-947f-8dd718b21e5c" class="bulleted-list"><li style="list-style-type:disc"><strong>折扣上限</strong>：本幕每位玩家每個顏色最多只計入 4 點折扣（超過不計）。</li></ul></div><div style="display:contents" dir="auto"><ul id="344e1b16-25ee-4148-85a7-9047240a005b" class="bulleted-list"><li style="list-style-type:disc"><strong>貴族退位（改造）</strong>：本幕忽略貴族規則。改為：每位玩家本幕第一次達成「任一顏色折扣達 3」時，立刻拿 1 個星碎片（3 個星碎片 = 1 顆勝利星）。</li></ul></div><div style="display:contents" dir="auto"><hr id="a041ef0e-a09d-4f98-b103-34baf81f197b"/></div><div style="display:contents" dir="auto"><h2 id="59ec38d5-9be2-4c29-bed2-7a6ae47679e7" class="">6) 天賦（Perks）牌堆（建議做法）</h2></div><div style="display:contents" dir="auto"><ul id="7d4389f3-9310-4ae5-a683-9d125b54c6df" class="bulleted-list"><li style="list-style-type:disc">建議做 20 張天賦卡，標註：<div style="display:contents" dir="auto"><ul id="280ebb7b-2560-47be-aa1d-b977784e9a6e" class="bulleted-list"><li style="list-style-type:circle">是否為「干擾」</li></ul></div><div style="display:contents" dir="auto"><ul id="b0e3c861-4116-4cce-8786-40fb0d46f48e" class="bulleted-list"><li style="list-style-type:circle">是否「每幕一次」</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="375756aa-80a6-4344-b583-93e7472c2963" class="bulleted-list"><li style="list-style-type:disc"><strong>每幕末</strong>每位玩家各自抽 3 選 1。</li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="df67db4c-12ed-4414-a9e7-2b97dbee3c40"><div style="font-size:1.5em"><span class="icon">🧩</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="7842ff6f-9153-43ea-8586-13d78b7a4d20" class="">若你想先快速測試，不必先把 20 張寫完。</p></div><div style="display:contents" dir="auto"><p id="7df3b261-844c-4647-a7f4-259605da83b2" class="">你可以先寫 10–12 張「只影響自己」的天賦 + 4–6 張「干擾型」天賦，先看節奏是否符合 20–30 分鐘。</p></div></div></figure></div><div style="display:contents" dir="auto"><hr id="7c58c0ac-19d7-40c7-910b-8d38e0d95473"/></div><div style="display:contents" dir="auto"><h2 id="93a677b5-1462-46ff-bfb8-dcc1bb6046d6" class="">7) 目標（Objectives）牌堆（建議做法）</h2></div><div style="display:contents" dir="auto"><ul id="2c6db1a7-bc23-4453-bd70-5f106e994d10" class="bulleted-list"><li style="list-style-type:disc">建議先做 12 張目標卡，開局翻 3。</li></ul></div><div style="display:contents" dir="auto"><ul id="7c42ef9d-0b92-452a-b364-57f76e91a87a" class="bulleted-list"><li style="list-style-type:disc">每張目標描述應該「一眼可判定」，避免爭議。</li></ul></div><div style="display:contents" dir="auto"><hr id="8372177f-12c5-4300-956b-0d551677f80e"/></div><div style="display:contents" dir="auto"><h2 id="e9c1b49b-bc1f-42ed-9dd1-c186ef509f8a" class="">8) 測試紀錄（強烈建議）</h2></div><div style="display:contents" dir="auto"><p id="d5ba9a62-a854-4a06-b146-57f60cc62c37" class="">每局只要記 5 件事，就能很快平衡：</p></div><div style="display:contents" dir="auto"><ul id="e56b2178-815a-4213-839a-4397a0fac1af" class="bulleted-list"><li style="list-style-type:disc">第一顆星通常在第幾回合出現</li></ul></div><div style="display:contents" dir="auto"><ul id="15cd485f-ef4c-459e-ac11-f4a681fc03d2" class="bulleted-list"><li style="list-style-type:disc">通常第幾回合結束</li></ul></div><div style="display:contents" dir="auto"><ul id="821d114f-8ddf-45ef-a280-5dd7ee2fa7a8" class="bulleted-list"><li style="list-style-type:disc">哪些目標總是最先被拿／從沒被拿</li></ul></div><div style="display:contents" dir="auto"><ul id="bd699c28-df55-4b0a-9ba7-ef186a0e5835" class="bulleted-list"><li style="list-style-type:disc">哪些天賦明顯過強或過弱</li></ul></div><div style="display:contents" dir="auto"><ul id="21c29c0c-2227-4319-ac53-ac201d8a39b8" class="bulleted-list"><li style="list-style-type:disc">干擾上限是否讓互動剛好</li></ul></div><div style="display:contents" dir="auto"><hr id="20180035-c221-494c-94d3-0ac62917556e"/></div><div style="display:contents" dir="auto"><h3 id="95ae4fb2-99b1-4c66-ac31-b7a2ead4d0d0" class="">版本註記</h3></div><div style="display:contents" dir="auto"><ul id="313f51a1-7628-80f3-9f93-ed98b7c0f0b0" class="bulleted-list"><li style="list-style-type:disc">MVP v0.2（多人 / roguelike / 中互動 / 20–30 分鐘）</li></ul></div><div style="display:contents" dir="ltr"><figure id="4ec02acc-afa9-4aeb-b6c4-ca7b9c0bc5ec" class="link-to-page"><a href="https://www.notion.so/4ec02accafa94aebb6c4ca7b9c0bc5ec?pvs=21"><span class="icon">🧬</span>Splendor Roguelike｜天賦</a></figure></div><div style="display:contents" dir="ltr"><figure id="c5bf3466-467a-4722-9aff-d46bdbffb0f9" class="link-to-page"><a href="https://www.notion.so/c5bf3466467a47229affd46bdbffb0f9?pvs=21"><span class="icon">⭐</span>Splendor Roguelike｜目標</a></figure></div><div style="display:contents" dir="ltr"><figure id="ac9c6cfb-3cd4-4b1a-bdb7-db3b83b71e37" class="link-to-page"><a href="https://www.notion.so/ac9c6cfb3cd44b1abdb7db3b83b71e37?pvs=21"><span class="icon">📝</span>Splendor Roguelike｜跑團紀錄</a></figure></div><div style="display:contents" dir="ltr"><figure id="448e0177-b7d1-4f4c-9a47-a95a92db10d0" class="link-to-page"><a href="https://www.notion.so/448e0177b7d14f4c9a47a95a92db10d0?pvs=21"><span class="icon">🎭</span>Splendor Roguelike｜幕規則</a></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
